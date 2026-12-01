@@ -11,12 +11,12 @@ export default function SearchForm({ initial = "" }: { initial?: string }) {
   function onSubmit(e: FormEvent) {
     e.preventDefault();
     const trimmed = value.trim();
-    if (!/^\d{1,4}$/.test(trimmed)) {
-      setError("Enter your index number using digits only, for example 12.");
+    if (!/^\d{8}$/.test(trimmed)) {
+      setError("Enter your 8-digit index number, for example 28330001.");
       return;
     }
     setError("");
-    router.push(`/results/${parseInt(trimmed, 10)}`);
+    router.push(`/results/${trimmed}`);
   }
 
   return (
@@ -30,13 +30,13 @@ export default function SearchForm({ initial = "" }: { initial?: string }) {
           name="index"
           inputMode="numeric"
           autoComplete="off"
-          maxLength={4}
+          maxLength={8}
           value={value}
-          onChange={(e) => setValue(e.target.value)}
+          onChange={(e) => setValue(e.target.value.replace(/\D/g, ""))}
           aria-invalid={!!error}
           aria-describedby={error ? "index-error" : undefined}
-          placeholder="e.g. 12"
-          className="w-full rounded-md border-2 border-transparent bg-white px-4 py-3 font-serif text-2xl font-bold tracking-wide text-navy placeholder:text-ink/25 sm:max-w-[12rem] sm:text-3xl"
+          placeholder="e.g. 28330001"
+          className="w-full rounded-md border-2 border-transparent bg-white px-4 py-3 font-serif text-3xl font-bold tracking-wide text-navy placeholder:text-ink/25 sm:max-w-[16rem]"
         />
         <button
           type="submit"

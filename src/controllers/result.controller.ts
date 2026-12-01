@@ -7,10 +7,10 @@ export type LookupResponse =
   | { status: "invalid"; exam: ExamInfo }
   | { status: "not_found"; exam: ExamInfo };
 
-/** Accepts only whole numbers of up to 4 digits. */
+/** Accepts only index numbers of exactly 8 digits, e.g. 28334001. */
 export function parseIndexNumber(input: string): number | null {
   const trimmed = input.trim();
-  if (!/^\d{1,4}$/.test(trimmed)) return null;
+  if (!/^\d{8}$/.test(trimmed)) return null;
   return parseInt(trimmed, 10);
 }
 

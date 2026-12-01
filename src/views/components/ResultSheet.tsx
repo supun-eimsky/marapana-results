@@ -31,7 +31,7 @@ export default function ResultSheet({ result, exam }: { result: StudentResult; e
             Download PDF
           </a>
           <Link href="/" className="rounded-md border-2 border-navy px-5 py-3 text-center font-bold text-navy hover:bg-navy-soft">
-            Check another
+            Back to search
           </Link>
         </div>
       </div>
